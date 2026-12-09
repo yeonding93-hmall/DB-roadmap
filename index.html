@@ -2,554 +2,293 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AX Command Center</title>
+<title>제휴몰 AX Transformation Dashboard</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 body{
-    background:#08111f;
-    color:white;
     font-family:'Malgun Gothic',sans-serif;
+    background:#f4f6fa;
+    margin:0;
+    padding:20px;
 }
 
 .header{
-    background:linear-gradient(
-    90deg,
-    #071a2f,
-    #0b2e5c
-    );
-    padding:25px 40px;
-    border-bottom:1px solid #163c6c;
-}
-
-.header h1{
-    font-size:32px;
-    color:#16d7ff;
-}
-
-.header p{
-    color:#9bc2ff;
-    margin-top:8px;
-}
-
-.container{
+    background:#002B5B;
+    color:white;
     padding:20px;
+    border-radius:10px;
 }
 
-.section-title{
-    margin:25px 0 15px;
-    color:#16d7ff;
-    font-size:20px;
+.section{
+    margin-top:20px;
 }
 
-.grid{
-    display:grid;
-    gap:15px;
-}
-
-.kpi{
-    grid-template-columns:repeat(4,1fr);
+.card-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
 .card{
-    background:#111e33;
-    border:1px solid #1d4570;
-    border-radius:12px;
+    background:white;
+    border-radius:10px;
     padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    flex:1;
+    min-width:300px;
 }
 
-.card:hover{
-    border-color:#16d7ff;
+.card h3{
+    margin-top:0;
+    color:#002B5B;
 }
 
 .metric{
-    font-size:34px;
+    font-size:36px;
     font-weight:bold;
-    color:#16d7ff;
-    margin-top:10px;
-}
-
-.label{
-    color:#90a8c8;
-    font-size:13px;
-}
-
-.kpi-desc{
-    margin-top:8px;
-    color:#8fc8ff;
-}
-
-.live-layout{
-    display:grid;
-    grid-template-columns:1fr 2fr;
-    gap:15px;
-}
-
-.agent-row{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:12px;
+    color:#0066cc;
 }
 
 .status{
+    display:inline-block;
     padding:4px 10px;
     border-radius:20px;
     font-size:12px;
-    font-weight:bold;
+    color:white;
 }
 
-.normal{
-    background:#00c853;
+.high{
+    background:#28a745;
 }
 
-.warning{
+.medium{
     background:#ff9800;
 }
 
-.critical{
-    background:#ff5252;
+.low{
+    background:#dc3545;
 }
 
-.event{
-    border-left:4px solid #16d7ff;
-    background:#0d1a29;
-    padding:15px;
-    margin-bottom:12px;
-}
-
-.event-time{
-    color:#7ba5d9;
-    font-size:12px;
-    margin-bottom:7px;
-}
-
-.event-title{
-    color:#ffffff;
-    font-weight:bold;
-}
-
-.event-impact{
-    color:#16d7ff;
-    margin-top:6px;
-}
-
-.agent-grid{
-    display:grid;
-    gap:15px;
-    grid-template-columns:repeat(3,1fr);
-}
-
-.agent-kpi{
-    text-align:center;
-}
-
-.agent-kpi h3{
-    color:#16d7ff;
-}
-
-.big-number{
-    margin-top:12px;
-    font-size:42px;
-    font-weight:bold;
-}
-
-.compare-table{
+table{
     width:100%;
     border-collapse:collapse;
 }
 
-.compare-table th{
-    background:#0d294a;
+th, td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
 }
 
-.compare-table td,
-.compare-table th{
-    padding:12px;
-    border:1px solid #183c66;
-    text-align:center;
-}
-
-.before{
-    color:#ff8f8f;
-}
-
-.after{
-    color:#4cff89;
-}
-
-.roadmap{
+.timeline{
     display:flex;
-    gap:20px;
+    justify-content:space-between;
+    margin-top:20px;
 }
 
 .phase{
     flex:1;
-    background:#111e33;
-    border:1px solid #204a77;
-    border-radius:10px;
-    padding:20px;
-}
-
-.phase h3{
-    color:#16d7ff;
-    margin-bottom:10px;
-}
-
-.phase ul{
-    padding-left:18px;
-}
-
-.footer-message{
-    margin-top:40px;
-    background:linear-gradient(
-    90deg,
-    #0b2a4f,
-    #143f74
-    );
-    padding:25px;
-    border-radius:12px;
     text-align:center;
+    background:white;
+    margin:5px;
+    padding:15px;
+    border-radius:10px;
 }
 
-.footer-message h2{
-    color:#19dcff;
+.phase h4{
+    color:#002B5B;
 }
-
-.footer-message p{
-    margin-top:10px;
-    font-size:18px;
-}
-
 </style>
 </head>
 
 <body>
 
 <div class="header">
-    <h1>🤖 AX Command Center</h1>
-    <p>
-    AI가 탐지하고, 분석하고, 조치하는
-    Autonomous Partnership Platform
-    </p>
+    <h1>제휴몰 AX Transformation 전략</h1>
+    <p>2027 ~ 2028 AI Agent 기반 운영 혁신 로드맵</p>
 </div>
 
-<div class="container">
+<div class="section">
+    <h2>AX 핵심 목표</h2>
 
-    <div class="section-title">
-        Executive KPI
-    </div>
-
-    <div class="grid kpi">
+    <div class="card-container">
 
         <div class="card">
-            <div class="label">실시간 매출 영향</div>
-            <div class="metric">+18.2억</div>
-            <div class="kpi-desc">
-                AI 추천 상품 반영 효과
-            </div>
+            <h3>운영 자동화율</h3>
+            <div class="metric">70%</div>
+            <p>반복 운영 업무 AI 수행</p>
         </div>
 
         <div class="card">
-            <div class="label">자동 처리 건수</div>
-            <div class="metric">12,421</div>
-            <div class="kpi-desc">
-                Agent 자동 수행
-            </div>
+            <h3>장애 탐지 시간</h3>
+            <div class="metric">-90%</div>
+            <p>실시간 AI 탐지</p>
         </div>
 
         <div class="card">
-            <div class="label">운영 공수 절감</div>
-            <div class="metric">3,284H</div>
-            <div class="kpi-desc">
-                월간 기준
-            </div>
+            <h3>MD 생산성</h3>
+            <div class="metric">+50%</div>
+            <p>AI 추천 기반 의사결정</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h2>AI Agent 구성</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Agent</th>
+            <th>주요 역할</th>
+            <th>기대효과</th>
+            <th>우선순위</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr>
+            <td>MD Assistant Agent</td>
+            <td>
+                연동 추천<br>
+                클렌징 추천<br>
+                행사상품 추천
+            </td>
+            <td>의사결정 자동화</td>
+            <td><span class="status high">HIGH</span></td>
+        </tr>
+
+        <tr>
+            <td>연동 장애 탐지 Agent</td>
+            <td>
+                API 실패 탐지<br>
+                Mapping 오류 탐지<br>
+                Timeout 탐지
+            </td>
+            <td>운영 대응 시간 단축</td>
+            <td><span class="status high">HIGH</span></td>
+        </tr>
+
+        <tr>
+            <td>정산 이상 탐지 Agent</td>
+            <td>
+                수수료 이상<br>
+                매출 정산 오류<br>
+                정산 누락 탐지
+            </td>
+            <td>손실 예방</td>
+            <td><span class="status high">HIGH</span></td>
+        </tr>
+
+        <tr>
+            <td>배송 정책 탐지 Agent</td>
+            <td>
+                배송비 오류<br>
+                무료배송 불일치
+            </td>
+            <td>VOC 감소</td>
+            <td><span class="status medium">MEDIUM</span></td>
+        </tr>
+
+        <tr>
+            <td>Auto Healing Agent</td>
+            <td>
+                연동 실패 자동 수정<br>
+                재처리 자동 수행
+            </td>
+            <td>무인 운영</td>
+            <td><span class="status high">HIGH</span></td>
+        </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>사내 AI Sandbox 활용</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Data Layer</h3>
+            <ul>
+                <li>상품 DB</li>
+                <li>주문 DB</li>
+                <li>재고 DB</li>
+                <li>정산 시스템</li>
+                <li>API 로그</li>
+            </ul>
         </div>
 
         <div class="card">
-            <div class="label">손실 예방</div>
-            <div class="metric">5.7억</div>
-            <div class="kpi-desc">
-                정산 이상 탐지
-            </div>
-        </div>
-
-    </div>
-
-    <div class="section-title">
-        실시간 AI Agent 관제
-    </div>
-
-    <div class="live-layout">
-
-        <div class="card">
-
-            <h3 style="margin-bottom:15px;">
-                Agent Health Monitor
-            </h3>
-
-            <div class="agent-row">
-                <span>MD Assistant Agent</span>
-                <span class="status normal">정상</span>
-            </div>
-
-            <div class="agent-row">
-                <span>정산 이상 Agent</span>
-                <span class="status normal">정상</span>
-            </div>
-
-            <div class="agent-row">
-                <span>배송 정책 Agent</span>
-                <span class="status warning">주의</span>
-            </div>
-
-            <div class="agent-row">
-                <span>연동 장애 Agent</span>
-                <span class="status normal">정상</span>
-            </div>
-
-            <div class="agent-row">
-                <span>Auto Healing Agent</span>
-                <span class="status normal">정상</span>
-            </div>
-
+            <h3>AI Layer</h3>
+            <ul>
+                <li>Copilot Agent</li>
+                <li>사내 LLM</li>
+                <li>RAG 검색</li>
+                <li>Rule Engine</li>
+            </ul>
         </div>
 
         <div class="card">
-
-            <h3 style="margin-bottom:15px;">
-                Real-Time AI Events
-            </h3>
-
-            <div class="event">
-
-                <div class="event-time">
-                    09:34
-                </div>
-
-                <div class="event-title">
-                    정산 Agent
-                </div>
-
-                <div>
-                    11번가 수수료율 이상 탐지
-                </div>
-
-                <div class="event-impact">
-                    예상 손실 방지 : 1,200만원
-                </div>
-
-            </div>
-
-            <div class="event">
-
-                <div class="event-time">
-                    09:52
-                </div>
-
-                <div class="event-title">
-                    Auto Healing Agent
-                </div>
-
-                <div>
-                    상품 연동 실패 481건 분석
-                </div>
-
-                <div class="event-impact">
-                    자동 복구 437건 (91%)
-                </div>
-
-            </div>
-
-            <div class="event">
-
-                <div class="event-time">
-                    10:11
-                </div>
-
-                <div class="event-title">
-                    MD Assistant Agent
-                </div>
-
-                <div>
-                    쿠팡 행사 추천 상품 선정
-                </div>
-
-                <div class="event-impact">
-                    예상 매출 증가 : 3.4억원
-                </div>
-
-            </div>
-
+            <h3>Business Layer</h3>
+            <ul>
+                <li>상품 추천</li>
+                <li>장애 분석</li>
+                <li>정산 분석</li>
+                <li>자동 보고서 생성</li>
+            </ul>
         </div>
 
     </div>
+</div>
 
-    <div class="section-title">
-        AI Agent 성과
-    </div>
+<div class="section">
+    <h2>로드맵</h2>
 
-    <div class="agent-grid">
+    <div class="timeline">
 
-        <div class="card agent-kpi">
-
-            <h3>MD Assistant</h3>
-
-            <div class="big-number">
-                125
-            </div>
-
-            <div>
-                오늘 추천 상품
-            </div>
-
+        <div class="phase">
+            <h4>2027 상반기</h4>
+            <p>AI Detection</p>
+            <p>장애 탐지</p>
+            <p>정산 탐지</p>
+            <p>배송비 탐지</p>
         </div>
 
-        <div class="card agent-kpi">
-
-            <h3>Auto Healing</h3>
-
-            <div class="big-number">
-                774
-            </div>
-
-            <div>
-                자동 복구 건수
-            </div>
-
+        <div class="phase">
+            <h4>2027 하반기</h4>
+            <p>MD Assistant</p>
+            <p>상품 추천</p>
+            <p>행사 추천</p>
+            <p>클렌징 추천</p>
         </div>
 
-        <div class="card agent-kpi">
-
-            <h3>Settlement Agent</h3>
-
-            <div class="big-number">
-                2.8억
-            </div>
-
-            <div>
-                손실 방지 금액
-            </div>
-
+        <div class="phase">
+            <h4>2028</h4>
+            <p>Autonomous Agent</p>
+            <p>Auto Healing</p>
+            <p>Auto 연동</p>
+            <p>Auto 중단</p>
         </div>
 
     </div>
+</div>
 
-    <div class="section-title">
-        BEFORE vs AFTER
-    </div>
+<div class="section">
+    <h2>최종 목표</h2>
 
     <div class="card">
-
-        <table class="compare-table">
-
-            <tr>
-                <th>항목</th>
-                <th>기존</th>
-                <th>AX 적용 후</th>
-            </tr>
-
-            <tr>
-                <td>장애 탐지</td>
-                <td class="before">4시간</td>
-                <td class="after">5분</td>
-            </tr>
-
-            <tr>
-                <td>정산 검증</td>
-                <td class="before">수작업</td>
-                <td class="after">실시간</td>
-            </tr>
-
-            <tr>
-                <td>상품 추천</td>
-                <td class="before">MD 경험</td>
-                <td class="after">AI 추천</td>
-            </tr>
-
-            <tr>
-                <td>연동 실패 복구</td>
-                <td class="before">수동 대응</td>
-                <td class="after">자동 복구</td>
-            </tr>
-
-            <tr>
-                <td>운영 공수</td>
-                <td class="before">100%</td>
-                <td class="after">30%</td>
-            </tr>
-
-        </table>
-
-    </div>
-
-    <div class="section-title">
-        AX Roadmap
-    </div>
-
-    <div class="roadmap">
-
-        <div class="phase">
-
-            <h3>2027 H1</h3>
-
-            <ul>
-                <li>장애 탐지 Agent</li>
-                <li>정산 이상 탐지</li>
-                <li>배송비 이상 탐지</li>
-                <li>AI Monitoring</li>
-            </ul>
-
-        </div>
-
-        <div class="phase">
-
-            <h3>2027 H2</h3>
-
-            <ul>
-                <li>MD Assistant Agent</li>
-                <li>상품 추천</li>
-                <li>행사 추천</li>
-                <li>클렌징 추천</li>
-            </ul>
-
-        </div>
-
-        <div class="phase">
-
-            <h3>2028+</h3>
-
-            <ul>
-                <li>Auto Healing</li>
-                <li>Auto Listing</li>
-                <li>Auto Delisting</li>
-                <li>Autonomous Commerce</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <div class="footer-message">
-
-        <h2>
-            2029 Vision
-        </h2>
+        <h3>AI 기반 제휴 운영 플랫폼</h3>
 
         <p>
-            제휴 운영 업무의 80%를 AI Agent가 수행하는
-            Autonomous Partnership Platform 구축
+        운영자 중심의 모니터링 체계에서 벗어나
+        AI Agent가 탐지 → 분석 → 조치 → 보고까지 수행하는
+        Autonomous Commerce Platform 구축
         </p>
-
     </div>
-
 </div>
 
 </body>
